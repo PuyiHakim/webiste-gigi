@@ -86,7 +86,7 @@
     h1, h2, h3, p { margin-top: 0; }
     h1 { max-width: 650px; margin: 23px 0 22px; font-family: var(--serif); font-size: clamp(47px, 6.2vw, 77px); line-height: .99; letter-spacing: -.065em; font-weight: 500; }
     h1 em { color: var(--green); font-weight: 500; }
-    .hero-copy { max-width: 510px; margin-bottom: 29px; color: #5c6e66; font-size: 16px; line-height: 1.8; }
+    .hero-copy { max-width: 510px; margin-bottom: 29px; color: rgba(247,245,239,.84); font-size: 16px; line-height: 1.8; }
     .button-row { display: flex; flex-wrap: wrap; gap: 11px; }
     .button { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border-radius: 999px; border: 1px solid transparent; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s, border-color .2s; }
     .button:hover { transform: translateY(-2px); }
@@ -105,7 +105,7 @@
     .floating-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: 11px; padding: 13px 16px; border: 1px solid rgba(23,58,54,.07); border-radius: 15px; background: rgba(255,255,255,.9); box-shadow: var(--shadow); }
     .rating-card { right: 0; bottom: 26%; }
     .rating-star { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #fff1cf; color: #a97713; }
-    .floating-card strong { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.2; }
+    .floating-card strong { color: var(--ink); display: block; font-family: var(--serif); font-size: 17px; line-height: 1.2; }
     .floating-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
     .appointment-card { right: 0; bottom: 9%; left: auto; }
     .clock-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #f8e5dc; color: #905844; }
@@ -330,7 +330,7 @@
     <section class="hero" id="beranda">
       <div class="hero-stage">
         <video class="hero-video scroll-video" muted playsinline preload="auto" poster="assets/dental-care.jpeg" width="1920" height="1080" aria-hidden="true" tabindex="-1" disablepictureinpicture>
-          <source src="assets/camera-zoom-scroll.mp4" type="video/mp4">
+          <source src="assets/camera-zoom-scrub.mp4" type="video/mp4">
         </video>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-progress" id="hero-progress" role="progressbar" aria-label="Progres animasi video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
@@ -582,7 +582,14 @@
         && Number.isFinite(scrollVideo.duration)
         && scrollVideo.duration > 0;
       let frameRequested = false;
-      let lastRequestedTime = null;
+      let displayedProgress = readInitialProgress();
+      let targetProgress = displayedProgress;
+      let lastTick = null;
+
+      function readInitialProgress() {
+        const start = window.scrollY + heroSection.getBoundingClientRect().top;
+        return Math.min(1, Math.max(0, (window.scrollY - start) / Math.max(1, heroSection.offsetHeight - heroStage.offsetHeight)));
+      }
       const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
       const readScrollProgress = () => {
@@ -592,35 +599,30 @@
       };
 
       const syncVideo = (progress) => {
-        if (!metadataReady || scrollVideo.readyState < HTMLMediaElement.HAVE_METADATA) return;
-
+        if (!metadataReady || scrollVideo.seeking) return;
         const endFrameTime = Math.max(0, scrollVideo.duration - 1 / 24);
-        const targetTime = progress >= 1 ? endFrameTime : progress * scrollVideo.duration;
-        const seekThreshold = 0.03;
-        const differsFromLastRequest = lastRequestedTime === null
-          || Math.abs(targetTime - lastRequestedTime) >= seekThreshold;
-
-        if (differsFromLastRequest && Math.abs(targetTime - scrollVideo.currentTime) >= seekThreshold) {
-          try {
-            scrollVideo.currentTime = targetTime;
-            lastRequestedTime = targetTime;
-          } catch (error) {
-            console.warn("[scroll-video] Video seek failed; keeping the current frame.", error);
-          }
+        const targetTime = progress * endFrameTime;
+        if (Math.abs(targetTime - scrollVideo.currentTime) >= 1 / 48) {
+          scrollVideo.currentTime = targetTime;
         }
       };
 
-      const updateScrollProgress = () => {
+      const updateScrollProgress = (timestamp) => {
         frameRequested = false;
         if (motionPreference.matches) return;
-        const progress = readScrollProgress();
-        const percent = Math.round(progress * 100);
-        heroProgress.style.transform = `scaleX(${progress})`;
-        heroProgress.setAttribute("aria-valuenow", String(percent));
-        heroScrollCue.style.opacity = String(1 - clamp(progress / 0.06, 0, 1));
-        heroScrollCue.inert = progress > 0.06;
-        heroScrollCue.setAttribute("aria-hidden", String(progress > 0.06));
-        syncVideo(progress);
+        targetProgress = readScrollProgress();
+        const elapsed = lastTick === null ? 16 : Math.min(timestamp - lastTick, 64);
+        lastTick = timestamp;
+        displayedProgress += (targetProgress - displayedProgress) * (1 - Math.exp(-elapsed / 90));
+        if (Math.abs(targetProgress - displayedProgress) < 0.0001) displayedProgress = targetProgress;
+        heroProgress.style.transform = `scaleX(${targetProgress})`;
+        heroProgress.setAttribute("aria-valuenow", String(Math.round(targetProgress * 100)));
+        heroScrollCue.style.opacity = String(1 - clamp(targetProgress / 0.06, 0, 1));
+        heroScrollCue.inert = targetProgress > 0.06;
+        heroScrollCue.setAttribute("aria-hidden", String(targetProgress > 0.06));
+        syncVideo(displayedProgress);
+        if (displayedProgress !== targetProgress) scheduleScrollUpdate();
+        else lastTick = null;
       };
 
       const scheduleScrollUpdate = () => {
@@ -629,6 +631,7 @@
         requestAnimationFrame(updateScrollProgress);
       };
 
+      scrollVideo.addEventListener("seeked", () => syncVideo(displayedProgress));
       scrollVideo.pause();
       scrollVideo.addEventListener("loadedmetadata", () => {
         metadataReady = Number.isFinite(scrollVideo.duration) && scrollVideo.duration > 0;
