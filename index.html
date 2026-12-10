@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Informasi praktik, jam, dan cara membuat janji dengan drg. Anisa Primasari di Rangkah, Tambaksari, Surabaya.">
+  <meta property="og:title" content="drg. Anisa Primasari — Praktik Dokter Gigi">
+  <meta property="og:description" content="Periksa informasi praktik dan ajukan jadwal perawatan gigi melalui WhatsApp.">
+  <meta property="og:type" content="website">
+  <title>drg. Anisa Primasari — Praktik Dokter Gigi Surabaya</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --paper-deep: #efeee6;
+      --ink: #173a36;
+      --muted: #66736d;
+      --green: #28584f;
+      --green-dark: #1c453e;
+      --mint: #dfe9dd;
+      --mint-light: #edf1e8;
+      --coral: #e9a88f;
+      --yellow: #f2cb76;
+      --line: rgba(23, 58, 54, .14);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --shadow: 0 20px 55px rgba(36, 65, 53, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; top: -60px; left: 16px; z-index: 20;
+      background: var(--ink); color: white; padding: 12px 16px; border-radius: 8px;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .topline { background: var(--green-dark); color: #f7f5ef; font-size: 12px; letter-spacing: .025em; }
+    .topline-inner { min-height: 36px; display: flex; align-items: center; justify-content: center; gap: 9px; text-align: center; }
+    .topline-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--yellow); }
+    .topline a { text-decoration: none; }
+
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(247,245,239,.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(23,58,54,.07); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; min-width: max-content; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--mint); color: var(--green); }
+    .brand-name { display: grid; gap: 2px; }
+    .brand-name strong { font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
+    .brand-name span { font-size: 10px; color: var(--muted); letter-spacing: .11em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .nav-links a { text-decoration: none; color: #485d56; font-size: 13px; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-links .nav-cta { background: var(--green); color: white; padding: 13px 18px; border-radius: 999px; }
+    .nav-links .nav-cta:hover { background: var(--green-dark); color: white; }
+
+    .hero { position: relative; height: 330vh; height: 330svh; background: #17251f; }
+    .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 360px; overflow: hidden; isolation: isolate; background: #17251f; color: #f7f5ef; }
+    .hero-video { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-shade { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(13,28,23,.82) 0%, rgba(13,28,23,.58) 38%, rgba(13,28,23,.12) 100%), linear-gradient(0deg, rgba(13,28,23,.5) 0%, transparent 48%); }
+    .hero-progress { position: absolute; z-index: 8; inset: 0 auto auto 0; width: 100%; height: 3px; background: var(--yellow); box-shadow: 0 0 14px rgba(242,203,118,.55); transform: scaleX(0); transform-origin: left center; will-change: transform; }
+    .hero-grid { position: relative; z-index: 4; height: 100%; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(40px, 7vw, 96px); padding: 105px 24px 55px; color: #f7f5ef; }
+    .hero .eyebrow { color: #f2cb76; }
+    .hero h1 em { color: #f2cb76; }
+    .hero-copy { color: rgba(247,245,239,.84); }
+    .hero .hero-caption { color: rgba(247,245,239,.8); }
+    .hero .avatar-dots span { border-color: #24332c; }
+    .hero .button-outline { border-color: rgba(247,245,239,.55); color: #f7f5ef; background: rgba(15,31,25,.24); }
+    .hero .button-outline:hover { border-color: #f7f5ef; background: rgba(15,31,25,.56); }
+    .hero-scroll-cue { position: absolute; z-index: 5; left: max(24px, calc((100% - 1112px) / 2)); bottom: 18px; min-height: 44px; display: flex; align-items: center; gap: 10px; color: #f7f5ef; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-shadow: 0 1px 12px #101a16aa; }
+    .hero-scroll-line { width: 1px; height: 25px; background: linear-gradient(180deg, var(--yellow), #f7f5ef); transform-origin: top; animation: scroll-cue-pulse 1.7s ease-in-out infinite; }
+    @keyframes scroll-cue-pulse { 0%, 100% { transform: scaleY(.65); opacity: .6; } 50% { transform: scaleY(1); opacity: 1; } }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--green); font-size: 11px; line-height: 1.4; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 27px; height: 1px; background: var(--coral); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 650px; margin: 23px 0 22px; font-family: var(--serif); font-size: clamp(47px, 6.2vw, 77px); line-height: .99; letter-spacing: -.065em; font-weight: 500; }
+    h1 em { color: var(--green); font-weight: 500; }
+    .hero-copy { max-width: 510px; margin-bottom: 29px; color: #5c6e66; font-size: 16px; line-height: 1.8; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 11px; }
+    .button { min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border-radius: 999px; border: 1px solid transparent; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s, border-color .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--green); color: #fff; }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-outline { border-color: var(--line); color: var(--ink); background: transparent; }
+    .button-outline:hover { border-color: var(--green); background: rgba(223,233,221,.55); }
+    .button svg { flex: 0 0 auto; }
+    .hero-caption { display: flex; align-items: center; gap: 11px; margin-top: 31px; color: var(--muted); font-size: 12px; }
+    .avatar-dots { display: flex; padding-left: 3px; }
+    .avatar-dots span { width: 23px; height: 23px; display: grid; place-items: center; margin-left: -3px; border: 2px solid var(--paper); border-radius: 50%; background: var(--coral); color: var(--ink); font-size: 9px; }
+    .avatar-dots span:nth-child(2) { background: var(--yellow); }
+    .avatar-dots span:nth-child(3) { background: #b8d0bf; }
+
+    .hero-art { position: relative; min-height: 430px; }
+    .floating-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: 11px; padding: 13px 16px; border: 1px solid rgba(23,58,54,.07); border-radius: 15px; background: rgba(255,255,255,.9); box-shadow: var(--shadow); }
+    .rating-card { right: 0; bottom: 26%; }
+    .rating-star { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #fff1cf; color: #a97713; }
+    .floating-card strong { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.2; }
+    .floating-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .appointment-card { right: 0; bottom: 9%; left: auto; }
+    .clock-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #f8e5dc; color: #905844; }
+    .hero-note { max-width: 184px; }
+
+    .quick-facts { position: relative; z-index: 3; margin-top: -4px; }
+    .facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .fact { min-height: 103px; display: flex; align-items: center; gap: 15px; padding: 18px clamp(14px, 3vw, 36px); }
+    .fact + .fact { border-left: 1px solid var(--line); }
+    .fact-icon { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--mint-light); color: var(--green); }
+    .fact-label { margin-bottom: 5px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .fact-value { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 700; }
+
+    .section { padding: clamp(75px, 10vw, 124px) 0; }
+    .js .reveal { opacity: 0; transform: translate3d(0, 26px, 0); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+    .js .reveal-left { transform: translate3d(-26px, 0, 0); }
+    .js .reveal-right { transform: translate3d(26px, 0, 0); }
+    .js .reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+    .js .reveal-delay-1 { transition-delay: 90ms; }
+    .js .reveal-delay-2 { transition-delay: 180ms; }
+    .js .reveal-delay-3 { transition-delay: 270ms; }
+    .section-heading { max-width: 660px; margin-bottom: 42px; }
+    .section-heading.center { margin-inline: auto; text-align: center; }
+    .section-heading.center .eyebrow { justify-content: center; }
+    h2 { margin: 15px 0 13px; font-family: var(--serif); font-size: clamp(37px, 4.6vw, 56px); line-height: 1.05; letter-spacing: -.05em; font-weight: 500; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+    .care-section { background: var(--paper-deep); }
+    .care-layout { display: grid; grid-template-columns: .82fr 1.18fr; align-items: start; gap: clamp(36px, 8vw, 105px); }
+    .care-aside { position: sticky; top: 120px; }
+    .care-aside p { max-width: 370px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .care-note { display: flex; gap: 12px; max-width: 360px; margin-top: 27px; padding: 16px; border-left: 2px solid var(--coral); color: #586a62; font-size: 12px; line-height: 1.65; }
+    .service-list { display: grid; gap: 12px; }
+    .service-card { display: grid; grid-template-columns: 52px 1fr 28px; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid rgba(23,58,54,.09); border-radius: 16px; background: rgba(255,255,255,.58); transition: background .2s, transform .2s; }
+    .service-card:hover { transform: translateX(3px); background: #fff; }
+    .service-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 14px; background: var(--mint); color: var(--green); }
+    .service-card:nth-child(2) .service-icon { background: #f6dfd4; color: #925d48; }
+    .service-card:nth-child(3) .service-icon { background: #f9ecc9; color: #987327; }
+    .service-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 19px; font-weight: 500; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .service-arrow { color: var(--green); }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .step { position: relative; min-height: 204px; padding: 25px; border-radius: 18px; background: #e8eee5; }
+    .step:nth-child(2) { background: #f5e5dc; }
+    .step:nth-child(3) { background: #f3ebd5; }
+    .step-no { width: 35px; height: 35px; display: grid; place-items: center; margin-bottom: 28px; border: 1px solid rgba(23,58,54,.18); border-radius: 50%; font-family: var(--serif); font-size: 15px; }
+    .step h3 { margin-bottom: 9px; font-family: var(--serif); font-size: 21px; font-weight: 500; }
+    .step p { max-width: 250px; margin-bottom: 0; color: #607068; font-size: 13px; line-height: 1.65; }
+
+    .promo-band { padding: 32px 0; background: var(--green); color: #f7f5ef; }
+    .promo-inner { display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .promo-label { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 8px; color: #e8c879; font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .promo-inner h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.035em; }
+    .promo-inner p { margin: 6px 0 0; color: rgba(247,245,239,.76); font-size: 13px; }
+    .promo-band .button { flex: 0 0 auto; background: var(--paper); color: var(--ink); }
+    .promo-band .button:hover { background: #fff; }
+
+    .booking-section { background: #e8eee5; }
+    .booking-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 8vw, 105px); align-items: start; }
+    .booking-copy p { max-width: 380px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .contact-line { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+    .contact-line .fact-icon { background: rgba(255,255,255,.7); }
+    .contact-line small { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+    .contact-line a { font-size: 14px; font-weight: 700; text-decoration: none; }
+    .booking-form { padding: clamp(22px, 4vw, 38px); border: 1px solid rgba(23,58,54,.08); border-radius: 22px; background: #fffefa; box-shadow: 0 20px 50px rgba(36,65,53,.07); }
+    .form-heading { margin-bottom: 23px; }
+    .form-heading h3 { margin-bottom: 6px; font-family: var(--serif); font-size: 25px; font-weight: 500; }
+    .form-heading p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: grid; gap: 7px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { color: #495e56; font-size: 11px; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid #dce2da; border-radius: 9px; outline: none; background: #fff; color: var(--ink); font-size: 13px; }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(40,88,79,.11); }
+    .booking-form .button { width: 100%; margin-top: 17px; border: 0; cursor: pointer; }
+    .form-disclaimer { margin: 11px 0 0; color: #7c8982; text-align: center; font-size: 10px; line-height: 1.55; }
+
+    .location-grid { display: grid; grid-template-columns: 1fr .82fr; gap: clamp(35px, 7vw, 80px); align-items: center; }
+    .map-art { position: relative; min-height: 330px; overflow: hidden; display: grid; place-items: center; border-radius: 24px; background: #e9eee3; }
+    .map-art::before, .map-art::after { content: ""; position: absolute; width: 160%; height: 2px; background: rgba(40,88,79,.12); transform: rotate(-32deg); }
+    .map-art::before { top: 35%; left: -25%; box-shadow: 0 49px rgba(40,88,79,.12), 0 98px rgba(40,88,79,.12); }
+    .map-art::after { top: 42%; left: -22%; transform: rotate(35deg); box-shadow: 0 53px rgba(40,88,79,.12), 0 -53px rgba(40,88,79,.12); }
+    .map-road { position: absolute; z-index: 1; width: 130%; height: 38px; border: 1px solid rgba(40,88,79,.08); background: rgba(247,245,239,.82); transform: rotate(-24deg); }
+    .map-pin { position: relative; z-index: 2; width: 72px; height: 72px; display: grid; place-items: center; border: 7px solid rgba(255,255,255,.65); border-radius: 50% 50% 50% 8px; background: var(--green); color: white; box-shadow: 0 10px 22px rgba(23,58,54,.2); transform: rotate(-45deg); }
+    .map-pin svg { transform: rotate(45deg); }
+    .map-label { position: absolute; z-index: 2; right: 20px; bottom: 19px; padding: 9px 12px; border-radius: 8px; background: rgba(255,254,250,.9); color: #5e7068; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .location-copy h2 { max-width: 480px; }
+    .location-copy p { max-width: 430px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .address-card { display: flex; align-items: flex-start; gap: 12px; margin: 24px 0; padding: 17px; border: 1px solid var(--line); border-radius: 13px; }
+    .address-card svg { flex: 0 0 auto; color: var(--green); }
+    .address-card p { margin: 0; color: var(--ink); font-size: 13px; font-weight: 650; line-height: 1.65; }
+
+    .faq-section { padding-top: 45px; background: var(--paper-deep); }
+    .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(35px, 8vw, 100px); }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { position: relative; padding: 19px 34px 19px 0; list-style: none; cursor: pointer; font-size: 14px; font-weight: 700; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; top: 15px; right: 2px; color: var(--green); font-size: 21px; font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 560px; margin: -3px 28px 18px 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .site-footer { padding: 44px 0 25px; background: var(--green-dark); color: #f7f5ef; }
+    .footer-main { display: flex; justify-content: space-between; gap: 35px; padding-bottom: 33px; }
+    .footer-brand { max-width: 340px; }
+    .footer-brand .brand-mark { background: rgba(255,255,255,.12); color: #f7f5ef; }
+    .footer-brand .brand-name span { color: rgba(247,245,239,.62); }
+    .footer-brand p { margin: 17px 0 0; color: rgba(247,245,239,.69); font-size: 12px; line-height: 1.75; }
+    .footer-contact { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px 45px; }
+    .footer-contact div { display: grid; gap: 5px; }
+    .footer-contact small { color: rgba(247,245,239,.57); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .footer-contact a, .footer-contact span { color: #f7f5ef; font-size: 12px; text-decoration: none; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid rgba(247,245,239,.17); color: rgba(247,245,239,.55); font-size: 10px; }
+    .mobile-book { display: none; }
+
+    @media (max-width: 860px) {
+      .nav-links { gap: 18px; }
+      .nav-links a { font-size: 12px; }
+      .hero { height: 310vh; height: 310svh; }
+      .hero-grid { gap: 25px; }
+      .hero-art { min-height: 410px; }
+      .care-layout, .booking-grid { grid-template-columns: 1fr 1.15fr; gap: 35px; }
+      .location-grid { grid-template-columns: 1fr .9fr; gap: 35px; }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 72px; }
+      .wrap { width: min(100% - 36px, 520px); }
+      .topline-inner { min-height: 34px; font-size: 10px; }
+      .nav { min-height: 67px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand-name strong { font-size: 15px; }
+      .brand-name span { font-size: 8px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-links .nav-cta { padding: 11px 13px; font-size: 11px; }
+      .hero { height: 280vh; height: 280svh; }
+      .hero-grid { grid-template-columns: 1fr; align-content: center; gap: 14px; padding: 88px 0 76px; }
+      h1 { max-width: 540px; margin-top: 19px; font-size: clamp(47px, 13vw, 68px); }
+      .hero-copy { max-width: 460px; font-size: 14px; }
+      .hero-caption { display: none; }
+      .hero-art { min-height: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+      .hero-art .floating-card { position: relative; inset: auto; gap: 8px; padding: 8px 10px; }
+      .hero-art .rating-card, .hero-art .appointment-card { flex: 1 1 155px; }
+      .hero-scroll-cue { right: 18px; bottom: 13px; left: auto; font-size: 9px; }
+      .floating-card { padding: 10px 12px; border-radius: 12px; }
+      .floating-card strong { font-size: 15px; }
+      .floating-card small { font-size: 9px; }
+      .quick-facts { margin-top: 7px; }
+      .facts-grid { grid-template-columns: 1fr; }
+      .fact { min-height: 76px; padding: 13px 4px; }
+      .fact + .fact { border-top: 1px solid var(--line); border-left: 0; }
+      .fact-icon { width: 38px; height: 38px; }
+      .fact-label { font-size: 9px; }
+      .fact-value { font-size: 12px; }
+      .section { padding: 73px 0; }
+      .section-heading { margin-bottom: 29px; }
+      .section-heading p { font-size: 14px; }
+      .care-layout, .booking-grid, .location-grid, .faq-layout { grid-template-columns: 1fr; gap: 30px; }
+      .care-aside { position: static; }
+      .care-note { margin-top: 17px; }
+      .service-list { gap: 9px; }
+      .service-card { grid-template-columns: 44px 1fr 20px; gap: 12px; padding: 14px; }
+      .service-icon { width: 43px; height: 43px; border-radius: 12px; }
+      .service-card h3 { font-size: 17px; }
+      .service-card p { font-size: 11px; }
+      .steps-grid { grid-template-columns: 1fr; gap: 9px; }
+      .step { min-height: unset; padding: 19px; }
+      .step-no { margin-bottom: 17px; }
+      .promo-inner { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .promo-inner .button { min-height: 44px; }
+      .promo-inner p { line-height: 1.6; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field-full { grid-column: auto; }
+      .booking-form { padding: 21px 17px; }
+      .map-art { min-height: 260px; order: 2; }
+      .location-copy { order: 1; }
+      .faq-section { padding-top: 27px; }
+      .footer-main { flex-direction: column; }
+      .footer-contact { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+      .mobile-book { position: fixed; z-index: 9; right: 14px; bottom: 13px; left: 14px; display: flex; justify-content: center; min-height: 50px; border-radius: 999px; background: var(--green); color: white; box-shadow: 0 8px 24px rgba(23,58,54,.25); text-decoration: none; font-size: 13px; font-weight: 750; align-items: center; gap: 9px; }
+      .site-footer { padding-bottom: 88px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; transition: none; will-change: auto; }
+      .hero { height: auto; min-height: 0; }
+      .hero-stage { position: relative; top: auto; height: 100vh; height: 100svh; }
+      .hero-grid { min-height: 100vh; min-height: 100svh; }
+      .hero-progress, .hero-scroll-cue { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <span class="topline-dot" aria-hidden="true"></span>
+      <a href="#booking">Praktik dengan janji temu — hubungi via WhatsApp</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="drg. Anisa Primasari, beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7.2 3.5c1.6 0 2.8 1 4.8 1s3.2-1 4.8-1c2.5 0 4.3 2.2 4.1 5.1-.2 2.1-1.1 4.5-2 6.9-.8 2.2-1.5 4.5-2.7 4.5-1.1 0-1.3-2.1-1.7-3.7-.4-1.4-.9-2.2-2.5-2.2s-2.1.8-2.5 2.2c-.4 1.6-.6 3.7-1.7 3.7-1.2 0-1.9-2.3-2.7-4.5-.9-2.4-1.8-4.8-2-6.9C2.9 5.7 4.7 3.5 7.2 3.5Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M8.1 8.1c1 .5 1.9.7 3.9.7s2.9-.2 3.9-.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-name"><strong>drg. Anisa Primasari</strong><span>Praktik dokter gigi</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#perawatan">Perawatan</a>
+        <a href="#cara-janji">Cara membuat janji</a>
+        <a href="#lokasi">Lokasi</a>
+        <a class="nav-cta" href="#booking">Buat janji <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="hero" id="beranda">
+      <div class="hero-stage">
+        <video class="hero-video scroll-video" muted playsinline preload="auto" poster="assets/dental-care.jpeg" width="1920" height="1080" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+          <source src="assets/camera-zoom-scroll.mp4" type="video/mp4">
+        </video>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-progress" id="hero-progress" role="progressbar" aria-label="Progres animasi video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        <div class="wrap hero-grid">
+        <div class="hero-copy-block">
+          <div class="eyebrow">Praktik dokter gigi · Surabaya</div>
+          <h1>Rawat senyummu, <em>satu langkah</em> lebih mudah.</h1>
+          <p class="hero-copy">Praktik Dokter Gigi drg. Anisa Primasari di Rangkah, Tambaksari. Atur jadwal terlebih dahulu melalui WhatsApp, lalu datang sesuai waktu yang disepakati.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="#booking">
+              Ajukan jadwal via WhatsApp
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button-outline" href="#perawatan">Lihat informasi praktik</a>
+          </div>
+          <div class="hero-caption">
+            <span class="avatar-dots" aria-hidden="true"><span>✳</span><span>✦</span><span>✳</span></span>
+            <span>Jadwal setiap hari, khusus dengan perjanjian.</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="floating-card rating-card">
+            <span class="rating-star" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z"/></svg></span>
+            <span><strong>5.0 <span style="color:#bb8a2f;font-family:var(--sans);font-size:12px">★★★★★</span></strong><small>124 ulasan Google</small></span>
+          </div>
+          <div class="floating-card appointment-card">
+            <span class="clock-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="hero-note"><strong>06.00–19.00</strong><small>Setiap hari · by appointment</small></span>
+          </div>
+        </div>
+        </div>
+        <a class="hero-scroll-cue" href="#info-praktik"><span class="hero-scroll-line" aria-hidden="true"></span><span>GULIR UNTUK MELIHAT</span></a>
+      </div>
+    </section>
+
+    <section class="quick-facts" id="info-praktik" aria-label="Informasi singkat praktik">
+      <div class="wrap facts-grid">
+        <div class="fact reveal">
+          <span class="fact-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.1 7-11.1A7 7 0 0 0 5 9.9C5 15.9 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span><span class="fact-label">Lokasi praktik</span><p class="fact-value">Rangkah, Tambaksari · Surabaya</p></span>
+        </div>
+        <div class="fact reveal reveal-delay-1">
+          <span class="fact-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <span><span class="fact-label">Jam praktik</span><p class="fact-value">Senin–Minggu · 06.00–19.00</p></span>
+        </div>
+        <div class="fact reveal reveal-delay-2">
+          <span class="fact-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.1-4.1A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9.1c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.6 1.1 1.4 1.8 2.5 2.3l.6-.7c.2-.2.4-.2.6-.1l1.3.6c.3.1.4.3.3.6-.1.4-.4 1-.8 1.2-.4.2-.9.3-1.5.1-1.1-.3-2.4-1-3.5-2.1-1.1-1.1-1.7-2.3-1.9-3.3-.1-.5 0-.9.2-1.1Z" fill="currentColor"/></svg></span>
+          <span><span class="fact-label">Reservasi</span><p class="fact-value">Janji temu melalui chat WhatsApp</p></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section care-section" id="perawatan">
+      <div class="wrap care-layout">
+        <div class="care-aside reveal reveal-left">
+          <div class="eyebrow">Informasi perawatan</div>
+          <h2>Mulai dari kebutuhan gigimu.</h2>
+          <p>Ingin scaling, tambal gigi, atau bleaching? Sampaikan kebutuhanmu saat mengajukan janji, supaya informasi jadwal dan tindakan bisa dikonfirmasi lebih dulu.</p>
+          <div class="care-note"><span aria-hidden="true">✳</span><span>Daftar ini adalah topik perawatan untuk dikonsultasikan. Tanyakan ketersediaan tindakan dan informasi terbaru melalui WhatsApp.</span></div>
+        </div>
+        <div class="service-list">
+          <article class="service-card reveal">
+            <span class="service-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M5 14c1.8 2.2 4.1 3.3 7 3.3s5.2-1.1 7-3.3M7 10h.01M17 10h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 8.5c1.8-2.2 4.5-3.3 8-3.3s6.2 1.1 8 3.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span><h3>Scaling gigi</h3><p>Konsultasikan kondisi gigi dan jadwal yang tersedia.</p></span>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-card reveal reveal-delay-1">
+            <span class="service-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M7.4 4.3c1.6 0 2.7 1 4.6 1s3-1 4.6-1c2.4 0 4 2.1 3.8 4.8-.2 2-1 4.3-1.8 6.6-.8 2.1-1.4 4.3-2.6 4.3-1 0-1.2-2-1.6-3.5-.4-1.3-.9-2.1-2.4-2.1s-2 .8-2.4 2.1c-.4 1.5-.6 3.5-1.6 3.5-1.2 0-1.8-2.2-2.6-4.3-.8-2.3-1.6-4.6-1.8-6.6-.2-2.7 1.4-4.8 3.8-4.8Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 9.3h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span><h3>Tambal gigi</h3><p>Ceritakan keluhan atau kebutuhanmu saat membuat janji.</p></span>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-card reveal reveal-delay-2">
+            <span class="service-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3.5v2M5.8 6l1.4 1.4M3.5 12h2M18.2 6l-1.4 1.4M20.5 12h-2M7 17.2a6.5 6.5 0 1 1 10 0l-1.5 1.3v1H8.5v-1L7 17.2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span><h3>Bleaching gigi</h3><p>Tanyakan informasi tindakan dan ketersediaan jadwal.</p></span>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cara-janji">
+      <div class="wrap">
+        <div class="section-heading center reveal">
+          <div class="eyebrow">Sebelum berkunjung</div>
+          <h2>Jadwalkan lewat WhatsApp.</h2>
+          <p>Praktik melayani dengan sistem perjanjian. Hubungi lebih dulu agar waktu kunjungan dapat dikonfirmasi.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step reveal"><div class="step-no">01</div><h3>Ceritakan kebutuhan</h3><p>Kirim nama, perawatan yang ingin ditanyakan, dan waktu pilihan melalui WhatsApp.</p></article>
+          <article class="step reveal reveal-delay-1"><div class="step-no">02</div><h3>Tunggu konfirmasi</h3><p>Jadwal kunjungan perlu disepakati melalui chat sebelum datang ke praktik.</p></article>
+          <article class="step reveal reveal-delay-2"><div class="step-no">03</div><h3>Datang sesuai janji</h3><p>Praktik beralamat di Rangkah, Tambaksari. Simpan alamat dan petunjuk arah sebelum berangkat.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-band" aria-label="Informasi promo">
+      <div class="wrap promo-inner reveal">
+        <div>
+          <div class="promo-label"><span aria-hidden="true">✦</span> Info promo & jadwal</div>
+          <h2>Ada yang ingin ditanyakan dulu?</h2>
+          <p>Hubungi praktik untuk menanyakan promo yang sedang berlaku dan ketersediaan jadwal.</p>
+        </div>
+        <a class="button" href="https://wa.me/6281938298038" target="_blank" rel="noopener noreferrer">Chat WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="wrap booking-grid">
+        <div class="booking-copy reveal reveal-left">
+          <div class="eyebrow">Ajukan janji temu</div>
+          <h2>Mulai dengan menyapa.</h2>
+          <p>Isi detail singkat berikut. Pesan akan disiapkan di WhatsApp agar kamu bisa langsung mengirim permintaan jadwal ke praktik.</p>
+          <div class="contact-line">
+            <span class="fact-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.1-4.1A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9.1c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.6 1.1 1.4 1.8 2.5 2.3l.6-.7c.2-.2.4-.2.6-.1l1.3.6c.3.1.4.3.3.6-.1.4-.4 1-.8 1.2-.4.2-.9.3-1.5.1-1.1-.3-2.4-1-3.5-2.1-1.1-1.1-1.7-2.3-1.9-3.3-.1-.5 0-.9.2-1.1Z" fill="currentColor"/></svg></span>
+            <span><small>WhatsApp praktik</small><a href="https://wa.me/6281938298038" target="_blank" rel="noopener noreferrer">0819-3829-8038</a></span>
+          </div>
+        </div>
+        <form class="booking-form reveal reveal-right" id="booking-form">
+          <div class="form-heading"><h3>Permintaan jadwal</h3><p>Lengkapi detailnya, lalu lanjutkan percakapan di WhatsApp.</p></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="nama">Nama</label>
+              <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama kamu" required>
+            </div>
+            <div class="field">
+              <label for="perawatan-pilihan">Kebutuhan perawatan</label>
+              <select id="perawatan-pilihan" name="perawatan" required>
+                <option value="" selected disabled>Pilih kebutuhan</option>
+                <option>Scaling gigi</option>
+                <option>Tambal gigi</option>
+                <option>Bleaching gigi</option>
+                <option>Konsultasi / lainnya</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="waktu">Hari atau jam pilihan</label>
+              <input id="waktu" name="waktu" type="text" placeholder="Contoh: Selasa pagi" required>
+            </div>
+            <div class="field field-full">
+              <label for="catatan">Catatan tambahan <span style="font-weight:400;color:#849089">(opsional)</span></label>
+              <textarea id="catatan" name="catatan" placeholder="Tuliskan hal yang ingin ditanyakan"></textarea>
+            </div>
+          </div>
+          <button class="button button-primary" type="submit">Lanjutkan ke WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="form-disclaimer">Jadwal baru berlaku setelah dikonfirmasi melalui WhatsApp. Form ini tidak menyimpan data.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="lokasi">
+      <div class="wrap location-grid">
+        <div class="map-art reveal reveal-left" role="img" aria-label="Ilustrasi peta menuju Rangkah, Tambaksari">
+          <span class="map-road" aria-hidden="true"></span>
+          <span class="map-pin" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.1 7-11.1A7 7 0 0 0 5 9.9C5 15.9 12 21 12 21Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg></span>
+          <span class="map-label">Rangkah · Surabaya</span>
+        </div>
+        <div class="location-copy reveal reveal-right">
+          <div class="eyebrow">Lokasi praktik</div>
+          <h2>Temui kami di Tambaksari.</h2>
+          <p>Periksa alamat dan buka petunjuk arah sebelum berangkat. Pastikan janji temu sudah dikonfirmasi melalui WhatsApp.</p>
+          <div class="address-card">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.1 7-11.1A7 7 0 0 0 5 9.9C5 15.9 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg>
+            <p>Jl. Putro Agung III No. 17F, Rangkah,<br>Kec. Tambaksari, Surabaya 60135</p>
+          </div>
+          <div class="button-row">
+            <a class="button button-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Putro+Agung+III+No.+17F%2C+Rangkah%2C+Kec.+Tambaksari%2C+Surabaya+60135" target="_blank" rel="noopener noreferrer">Buka Google Maps <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="tel:+6281938298038">Telepon praktik</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div class="section-heading reveal reveal-left">
+          <div class="eyebrow">Pertanyaan umum</div>
+          <h2 id="faq-title">Sebelum membuat janji.</h2>
+          <p>Ringkasan informasi untuk membantu merencanakan kunjungan.</p>
+        </div>
+        <div class="faq-list reveal reveal-right">
+          <details>
+            <summary>Apakah perlu membuat janji sebelum datang?</summary>
+            <p>Ya. Praktik melayani khusus dengan perjanjian. Hubungi melalui WhatsApp dan tunggu konfirmasi jadwal sebelum berkunjung.</p>
+          </details>
+          <details>
+            <summary>Kapan jam praktik drg. Anisa?</summary>
+            <p>Senin sampai Minggu, pukul 06.00–19.00. Kunjungan dilakukan berdasarkan janji yang disepakati melalui chat WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Bagaimana menanyakan layanan atau promo?</summary>
+            <p>Kirim pertanyaan melalui WhatsApp. Kamu bisa menanyakan scaling, tambal gigi, bleaching, atau promo yang sedang berlaku.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main reveal">
+        <div class="footer-brand">
+          <a class="brand" href="#beranda">
+            <span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7.2 3.5c1.6 0 2.8 1 4.8 1s3.2-1 4.8-1c2.5 0 4.3 2.2 4.1 5.1-.2 2.1-1.1 4.5-2 6.9-.8 2.2-1.5 4.5-2.7 4.5-1.1 0-1.3-2.1-1.7-3.7-.4-1.4-.9-2.2-2.5-2.2s-2.1.8-2.5 2.2c-.4 1.6-.6 3.7-1.7 3.7-1.2 0-1.9-2.3-2.7-4.5-.9-2.4-1.8-4.8-2-6.9C2.9 5.7 4.7 3.5 7.2 3.5Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="M8.1 8.1c1 .5 1.9.7 3.9.7s2.9-.2 3.9-.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+            <span class="brand-name"><strong>drg. Anisa Primasari</strong><span>Praktik dokter gigi</span></span>
+          </a>
+          <p>Informasi praktik dan permintaan janji temu untuk drg. Anisa Primasari di Rangkah, Tambaksari, Surabaya.</p>
+        </div>
+        <div class="footer-contact">
+          <div><small>Alamat</small><span>Jl. Putro Agung III No. 17F,<br>Surabaya 60135</span></div>
+          <div><small>Jam praktik</small><span>Setiap hari · 06.00–19.00<br>Dengan perjanjian</span></div>
+          <div><small>WhatsApp</small><a href="https://wa.me/6281938298038" target="_blank" rel="noopener noreferrer">0819-3829-8038 ↗</a></div>
+          <div><small>Rating Google</small><span>5.0 · 124 ulasan</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom reveal"><span>© <span id="year">2026</span> Praktik drg. Anisa Primasari</span><span>Surabaya, Jawa Timur</span></div>
+    </div>
+  </footer>
+
+  <a class="mobile-book" href="#booking">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.1-4.1A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9.1c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.6 1.1 1.4 1.8 2.5 2.3l.6-.7c.2-.2.4-.2.6-.1l1.3.6c.3.1.4.3.3.6-.1.4-.4 1-.8 1.2-.4.2-.9.3-1.5.1-1.1-.3-2.4-1-3.5-2.1-1.1-1.1-1.7-2.3-1.9-3.3-.1-.5 0-.9.2-1.1Z" fill="currentColor"/></svg>
+    Ajukan janji via WhatsApp
+  </a>
+  <script>
+    const whatsappNumber = "6281938298038";
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const revealElements = document.querySelectorAll(".reveal");
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const prefersReducedMotion = motionPreference.matches;
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      revealElements.forEach((element) => element.classList.add("is-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      revealElements.forEach((element) => revealObserver.observe(element));
+    }
+    const scrollVideo = document.querySelector(".scroll-video");
+    const heroSection = document.querySelector(".hero");
+    const heroStage = document.querySelector(".hero-stage");
+    const heroProgress = document.getElementById("hero-progress");
+    const heroScrollCue = document.querySelector(".hero-scroll-cue");
+    if (scrollVideo && heroSection && heroStage && heroProgress && heroScrollCue) {
+      let metadataReady = scrollVideo.readyState >= HTMLMediaElement.HAVE_METADATA
+        && Number.isFinite(scrollVideo.duration)
+        && scrollVideo.duration > 0;
+      let frameRequested = false;
+      let lastRequestedTime = null;
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+      const readScrollProgress = () => {
+        const sectionStart = window.scrollY + heroSection.getBoundingClientRect().top;
+        const scrollDistance = Math.max(1, heroSection.offsetHeight - heroStage.offsetHeight);
+        return clamp((window.scrollY - sectionStart) / scrollDistance, 0, 1);
+      };
+
+      const syncVideo = (progress) => {
+        if (!metadataReady || scrollVideo.readyState < HTMLMediaElement.HAVE_METADATA) return;
+
+        const endFrameTime = Math.max(0, scrollVideo.duration - 1 / 24);
+        const targetTime = progress >= 1 ? endFrameTime : progress * scrollVideo.duration;
+        const seekThreshold = 0.03;
+        const differsFromLastRequest = lastRequestedTime === null
+          || Math.abs(targetTime - lastRequestedTime) >= seekThreshold;
+
+        if (differsFromLastRequest && Math.abs(targetTime - scrollVideo.currentTime) >= seekThreshold) {
+          try {
+            scrollVideo.currentTime = targetTime;
+            lastRequestedTime = targetTime;
+          } catch (error) {
+            console.warn("[scroll-video] Video seek failed; keeping the current frame.", error);
+          }
+        }
+      };
+
+      const updateScrollProgress = () => {
+        frameRequested = false;
+        if (motionPreference.matches) return;
+        const progress = readScrollProgress();
+        const percent = Math.round(progress * 100);
+        heroProgress.style.transform = `scaleX(${progress})`;
+        heroProgress.setAttribute("aria-valuenow", String(percent));
+        heroScrollCue.style.opacity = String(1 - clamp(progress / 0.06, 0, 1));
+        heroScrollCue.inert = progress > 0.06;
+        heroScrollCue.setAttribute("aria-hidden", String(progress > 0.06));
+        syncVideo(progress);
+      };
+
+      const scheduleScrollUpdate = () => {
+        if (frameRequested || motionPreference.matches) return;
+        frameRequested = true;
+        requestAnimationFrame(updateScrollProgress);
+      };
+
+      scrollVideo.pause();
+      scrollVideo.addEventListener("loadedmetadata", () => {
+        metadataReady = Number.isFinite(scrollVideo.duration) && scrollVideo.duration > 0;
+        scheduleScrollUpdate();
+      });
+      scrollVideo.addEventListener("loadeddata", () => {
+        if (!motionPreference.matches) scrollVideo.removeAttribute("poster");
+        scheduleScrollUpdate();
+      }, { once: true });
+      if (metadataReady) scheduleScrollUpdate();
+
+      window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+      window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
+      motionPreference.addEventListener("change", () => {
+        if (motionPreference.matches) {
+          frameRequested = false;
+          scrollVideo.pause();
+        } else {
+          if (scrollVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) scrollVideo.removeAttribute("poster");
+          scheduleScrollUpdate();
+        }
+      });
+    }
+    document.getElementById("booking-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const lines = [
+        "Halo, saya ingin mengajukan janji temu dengan drg. Anisa Primasari.",
+        "",
+        `Nama: ${form.get("nama")}`,
+        `Kebutuhan perawatan: ${form.get("perawatan")}`,
+        `Hari atau jam pilihan: ${form.get("waktu")}`,
+        form.get("catatan") ? `Catatan: ${form.get("catatan")}` : ""
+      ].filter(Boolean);
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
