@@ -16,7 +16,7 @@
       --paper: #f7f5ef;
       --paper-deep: #efeee6;
       --ink: #173a36;
-      --muted: #66736d;
+      --muted: #4e5d56;
       --green: #28584f;
       --green-dark: #1c453e;
       --mint: #dfe9dd;
@@ -60,7 +60,7 @@
     .brand-name strong { font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
     .brand-name span { font-size: 10px; color: var(--muted); letter-spacing: .11em; text-transform: uppercase; }
     .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
-    .nav-links a { text-decoration: none; color: #485d56; font-size: 13px; font-weight: 600; transition: color .2s; }
+    .nav-links a { text-decoration: none; color: #3f524c; font-size: 13px; font-weight: 600; transition: color .2s; }
     .nav-links a:hover { color: var(--green); }
     .nav-links .nav-cta { background: var(--green); color: white; padding: 13px 18px; border-radius: 999px; }
     .nav-links .nav-cta:hover { background: var(--green-dark); color: white; }
@@ -81,7 +81,7 @@
     .hero-scroll-cue { position: absolute; z-index: 5; left: max(24px, calc((100% - 1112px) / 2)); bottom: 18px; min-height: 44px; display: flex; align-items: center; gap: 10px; color: #f7f5ef; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-shadow: 0 1px 12px #101a16aa; }
     .hero-scroll-line { width: 1px; height: 25px; background: linear-gradient(180deg, var(--yellow), #f7f5ef); transform-origin: top; animation: scroll-cue-pulse 1.7s ease-in-out infinite; }
     @keyframes scroll-cue-pulse { 0%, 100% { transform: scaleY(.65); opacity: .6; } 50% { transform: scaleY(1); opacity: 1; } }
-    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--green); font-size: 11px; line-height: 1.4; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--green); font-size: 11px; line-height: 1.2; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 27px; height: 1px; background: var(--coral); }
     h1, h2, h3, p { margin-top: 0; }
     h1 { max-width: 650px; margin: 23px 0 22px; font-family: var(--serif); font-size: clamp(47px, 6.2vw, 77px); line-height: .99; letter-spacing: -.065em; font-weight: 500; }
@@ -116,7 +116,7 @@
     .fact { min-height: 103px; display: flex; align-items: center; gap: 15px; padding: 18px clamp(14px, 3vw, 36px); }
     .fact + .fact { border-left: 1px solid var(--line); }
     .fact-icon { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--mint-light); color: var(--green); }
-    .fact-label { margin-bottom: 5px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .fact-label { margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
     .fact-value { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 700; }
 
     .section { padding: clamp(75px, 10vw, 124px) 0; }
@@ -133,20 +133,72 @@
     h2 { margin: 15px 0 13px; font-family: var(--serif); font-size: clamp(37px, 4.6vw, 56px); line-height: 1.05; letter-spacing: -.05em; font-weight: 500; }
     .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
 
-    .care-section { background: var(--paper-deep); }
-    .care-layout { display: grid; grid-template-columns: .82fr 1.18fr; align-items: start; gap: clamp(36px, 8vw, 105px); }
-    .care-aside { position: sticky; top: 120px; }
-    .care-aside p { max-width: 370px; color: var(--muted); font-size: 14px; line-height: 1.8; }
-    .care-note { display: flex; gap: 12px; max-width: 360px; margin-top: 27px; padding: 16px; border-left: 2px solid var(--coral); color: #586a62; font-size: 12px; line-height: 1.65; }
+    /* Bagian Perawatan (diperbaiki) */
+    .care-section { background: var(--paper-deep); padding: clamp(64px, 7.5vw, 96px) 0; }
+    .care-layout { display: grid; grid-template-columns: .82fr 1.18fr; align-items: start; gap: clamp(36px, 7vw, 92px); }
+    .care-aside { position: sticky; top: 112px; }
+    .care-aside h2 { margin: 12px 0 14px; }
+    .care-aside p { max-width: 390px; margin-bottom: 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
+    .care-note {
+      max-width: 380px;
+      margin-top: 24px;
+      padding: 13px 16px;
+      border-left: 2px solid rgba(23, 58, 54, .24);
+      border-radius: 0 10px 10px 0;
+      background: rgba(23, 58, 54, .035);
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
     .service-list { display: grid; gap: 12px; }
-    .service-card { display: grid; grid-template-columns: 52px 1fr 28px; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid rgba(23,58,54,.09); border-radius: 16px; background: rgba(255,255,255,.58); transition: background .2s, transform .2s; }
-    .service-card:hover { transform: translateX(3px); background: #fff; }
-    .service-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 14px; background: var(--mint); color: var(--green); }
-    .service-card:nth-child(2) .service-icon { background: #f6dfd4; color: #925d48; }
-    .service-card:nth-child(3) .service-icon { background: #f9ecc9; color: #987327; }
-    .service-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 19px; font-weight: 500; }
-    .service-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .service-arrow { color: var(--green); }
+    .service-card {
+      display: grid;
+      grid-template-columns: 50px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(23, 58, 54, .10);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .72);
+      text-decoration: none;
+      color: inherit;
+      transition: background .2s, border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .service-card:hover {
+      transform: translateX(3px);
+      background: #fff;
+      border-color: rgba(40, 88, 79, .28);
+      box-shadow: 0 10px 26px rgba(36, 65, 53, .06);
+    }
+    .service-card:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+      background: #fff;
+    }
+    .service-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 14px; background: var(--mint); color: var(--green); flex: 0 0 auto; }
+    .service-card:nth-child(2) .service-icon { background: #f6dfd4; color: #8c523e; }
+    .service-card:nth-child(3) .service-icon { background: #f9ecc9; color: #805f1b; }
+    .service-card:nth-child(4) .service-icon { background: #e3eaea; color: #365658; }
+    .service-body { min-width: 0; }
+    .service-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 19px; line-height: 1.25; font-weight: 500; color: var(--ink); }
+    .service-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .service-action { display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .service-action-circle {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--mint-light);
+      color: var(--green);
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .service-card:hover .service-action-circle,
+    .service-card:focus-visible .service-action-circle {
+      background: var(--green);
+      color: #fff;
+      transform: translateX(2px);
+    }
 
     .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
     .step { position: relative; min-height: 204px; padding: 25px; border-radius: 18px; background: #e8eee5; }
@@ -154,13 +206,13 @@
     .step:nth-child(3) { background: #f3ebd5; }
     .step-no { width: 35px; height: 35px; display: grid; place-items: center; margin-bottom: 28px; border: 1px solid rgba(23,58,54,.18); border-radius: 50%; font-family: var(--serif); font-size: 15px; }
     .step h3 { margin-bottom: 9px; font-family: var(--serif); font-size: 21px; font-weight: 500; }
-    .step p { max-width: 250px; margin-bottom: 0; color: #607068; font-size: 13px; line-height: 1.65; }
+    .step p { max-width: 250px; margin-bottom: 0; color: #4a5952; font-size: 13px; line-height: 1.65; }
 
     .promo-band { padding: 32px 0; background: var(--green); color: #f7f5ef; }
     .promo-inner { display: flex; align-items: center; justify-content: space-between; gap: 26px; }
     .promo-label { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 8px; color: #e8c879; font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
     .promo-inner h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.035em; }
-    .promo-inner p { margin: 6px 0 0; color: rgba(247,245,239,.76); font-size: 13px; }
+    .promo-inner p { margin: 6px 0 0; color: rgba(247,245,239,.82); font-size: 13px; }
     .promo-band .button { flex: 0 0 auto; background: var(--paper); color: var(--ink); }
     .promo-band .button:hover { background: #fff; }
 
@@ -178,12 +230,13 @@
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
     .field { display: grid; gap: 7px; }
     .field-full { grid-column: 1 / -1; }
-    .field label { color: #495e56; font-size: 11px; font-weight: 700; }
-    .field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid #dce2da; border-radius: 9px; outline: none; background: #fff; color: var(--ink); font-size: 13px; }
+    .field label { color: #3f524c; font-size: 11px; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid #dce2da; border-radius: 9px; outline: none; background: #fff; color: var(--ink); font-size: 13px; transition: border-color .25s ease, box-shadow .25s ease; }
     .field textarea { min-height: 84px; resize: vertical; }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(40,88,79,.11); }
+    .field select.is-highlighted { border-color: var(--green); box-shadow: 0 0 0 4px rgba(40,88,79,.18); }
     .booking-form .button { width: 100%; margin-top: 17px; border: 0; cursor: pointer; }
-    .form-disclaimer { margin: 11px 0 0; color: #7c8982; text-align: center; font-size: 10px; line-height: 1.55; }
+    .form-disclaimer { margin: 11px 0 0; color: #596660; text-align: center; font-size: 10.5px; line-height: 1.55; }
 
     .location-grid { display: grid; grid-template-columns: 1fr .82fr; gap: clamp(35px, 7vw, 80px); align-items: center; }
     .map-art { position: relative; min-height: 330px; overflow: hidden; display: grid; place-items: center; border-radius: 24px; background: #e9eee3; }
@@ -193,7 +246,7 @@
     .map-road { position: absolute; z-index: 1; width: 130%; height: 38px; border: 1px solid rgba(40,88,79,.08); background: rgba(247,245,239,.82); transform: rotate(-24deg); }
     .map-pin { position: relative; z-index: 2; width: 72px; height: 72px; display: grid; place-items: center; border: 7px solid rgba(255,255,255,.65); border-radius: 50% 50% 50% 8px; background: var(--green); color: white; box-shadow: 0 10px 22px rgba(23,58,54,.2); transform: rotate(-45deg); }
     .map-pin svg { transform: rotate(45deg); }
-    .map-label { position: absolute; z-index: 2; right: 20px; bottom: 19px; padding: 9px 12px; border-radius: 8px; background: rgba(255,254,250,.9); color: #5e7068; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .map-label { position: absolute; z-index: 2; right: 20px; bottom: 19px; padding: 9px 12px; border-radius: 8px; background: rgba(255,254,250,.9); color: #4e5d56; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
     .location-copy h2 { max-width: 480px; }
     .location-copy p { max-width: 430px; color: var(--muted); font-size: 14px; line-height: 1.8; }
     .address-card { display: flex; align-items: flex-start; gap: 12px; margin: 24px 0; padding: 17px; border: 1px solid var(--line); border-radius: 13px; }
@@ -231,6 +284,7 @@
       .hero-art { min-height: 410px; }
       .care-layout, .booking-grid { grid-template-columns: 1fr 1.15fr; gap: 35px; }
       .location-grid { grid-template-columns: 1fr .9fr; gap: 35px; }
+      .service-action-label { display: none; }
     }
     @media (max-width: 680px) {
       html { scroll-padding-top: 72px; }
@@ -262,16 +316,17 @@
       .fact-label { font-size: 9px; }
       .fact-value { font-size: 12px; }
       .section { padding: 73px 0; }
+      .care-section { padding: 60px 0; }
       .section-heading { margin-bottom: 29px; }
       .section-heading p { font-size: 14px; }
-      .care-layout, .booking-grid, .location-grid, .faq-layout { grid-template-columns: 1fr; gap: 30px; }
+      .care-layout, .booking-grid, .location-grid, .faq-layout { grid-template-columns: 1fr; gap: 28px; }
       .care-aside { position: static; }
-      .care-note { margin-top: 17px; }
-      .service-list { gap: 9px; }
-      .service-card { grid-template-columns: 44px 1fr 20px; gap: 12px; padding: 14px; }
-      .service-icon { width: 43px; height: 43px; border-radius: 12px; }
+      .care-note { margin-top: 18px; }
+      .service-list { gap: 10px; }
+      .service-card { grid-template-columns: 44px 1fr 30px; gap: 12px; padding: 14px; }
+      .service-icon { width: 44px; height: 44px; border-radius: 12px; }
       .service-card h3 { font-size: 17px; }
-      .service-card p { font-size: 11px; }
+      .service-card p { font-size: 12px; }
       .steps-grid { grid-template-columns: 1fr; gap: 9px; }
       .step { min-height: unset; padding: 19px; }
       .step-no { margin-bottom: 17px; }
@@ -388,25 +443,93 @@
         <div class="care-aside reveal reveal-left">
           <div class="eyebrow">Informasi perawatan</div>
           <h2>Mulai dari kebutuhan gigimu.</h2>
-          <p>Ingin scaling, tambal gigi, atau bleaching? Sampaikan kebutuhanmu saat mengajukan janji, supaya informasi jadwal dan tindakan bisa dikonfirmasi lebih dulu.</p>
-          <div class="care-note"><span aria-hidden="true">✳</span><span>Daftar ini adalah topik perawatan untuk dikonsultasikan. Tanyakan ketersediaan tindakan dan informasi terbaru melalui WhatsApp.</span></div>
+          <p>Pilih perawatan yang paling dekat dengan keluhanmu—pilihanmu akan otomatis terisi pada form permintaan jadwal di bawah.</p>
+          <div class="care-note">Belum yakin perlu tindakan apa? Pilih konsultasi awal saja—kondisi gigimu akan diperiksa lebih dulu sebelum tindakan ditentukan.</div>
         </div>
         <div class="service-list">
-          <article class="service-card reveal">
-            <span class="service-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M5 14c1.8 2.2 4.1 3.3 7 3.3s5.2-1.1 7-3.3M7 10h.01M17 10h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4 8.5c1.8-2.2 4.5-3.3 8-3.3s6.2 1.1 8 3.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-            <span><h3>Scaling gigi</h3><p>Konsultasikan kondisi gigi dan jadwal yang tersedia.</p></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article class="service-card reveal reveal-delay-1">
-            <span class="service-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M7.4 4.3c1.6 0 2.7 1 4.6 1s3-1 4.6-1c2.4 0 4 2.1 3.8 4.8-.2 2-1 4.3-1.8 6.6-.8 2.1-1.4 4.3-2.6 4.3-1 0-1.2-2-1.6-3.5-.4-1.3-.9-2.1-2.4-2.1s-2 .8-2.4 2.1c-.4 1.5-.6 3.5-1.6 3.5-1.2 0-1.8-2.2-2.6-4.3-.8-2.3-1.6-4.6-1.8-6.6-.2-2.7 1.4-4.8 3.8-4.8Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 9.3h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-            <span><h3>Tambal gigi</h3><p>Ceritakan keluhan atau kebutuhanmu saat membuat janji.</p></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article class="service-card reveal reveal-delay-2">
-            <span class="service-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3.5v2M5.8 6l1.4 1.4M3.5 12h2M18.2 6l-1.4 1.4M20.5 12h-2M7 17.2a6.5 6.5 0 1 1 10 0l-1.5 1.3v1H8.5v-1L7 17.2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-            <span><h3>Bleaching gigi</h3><p>Tanyakan informasi tindakan dan ketersediaan jadwal.</p></span>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </article>
+          <a class="service-card reveal" href="#booking" data-service="Scaling gigi" aria-label="Pilih Scaling gigi dan isi form permintaan jadwal">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M7.6 5.6c1.2 0 1.9.9 3 .9s1.8-.9 3-.9c1.8 0 2.9 1.7 2.8 4-.2 1.7-.8 3.6-1.4 5.3-.6 1.8-1.1 3.7-1.9 3.7-.7 0-.9-1.5-1.3-2.8-.3-.9-.6-1.5-1.2-1.5s-.9.6-1.2 1.5c-.4 1.3-.6 2.8-1.3 2.8-.8 0-1.3-1.9-1.9-3.7-.6-1.7-1.2-3.6-1.4-5.3C4.7 7.3 5.8 5.6 7.6 5.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M6.9 9.9c1.2.6 2.4.8 3.7.8s2.5-.2 3.7-.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M19.4 4.2s2 2.3 2 3.5a2 2 0 1 1-4 0c0-1.2 2-3.5 2-3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                <circle cx="19.6" cy="13.2" r="1" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="service-body">
+              <h3>Scaling gigi</h3>
+              <p>Bersihkan karang gigi dan plak untuk bantu cegah gusi berdarah serta bau mulut.</p>
+            </span>
+            <span class="service-action" aria-hidden="true">
+              <span class="service-action-label">Pilih</span>
+              <span class="service-action-circle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="service-card reveal reveal-delay-1" href="#booking" data-service="Tambal gigi" aria-label="Pilih Tambal gigi dan isi form permintaan jadwal">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <g transform="translate(1.4 0)">
+                  <path d="M7.6 5.6c1.2 0 1.9.9 3 .9s1.8-.9 3-.9c1.8 0 2.9 1.7 2.8 4-.2 1.7-.8 3.6-1.4 5.3-.6 1.8-1.1 3.7-1.9 3.7-.7 0-.9-1.5-1.3-2.8-.3-.9-.6-1.5-1.2-1.5s-.9.6-1.2 1.5c-.4 1.3-.6 2.8-1.3 2.8-.8 0-1.3-1.9-1.9-3.7-.6-1.7-1.2-3.6-1.4-5.3C4.7 7.3 5.8 5.6 7.6 5.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <rect x="8.2" y="8.2" width="4.8" height="3" rx="1.2" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.35"/>
+                </g>
+              </svg>
+            </span>
+            <span class="service-body">
+              <h3>Tambal gigi</h3>
+              <p>Tutup gigi berlubang atau retak agar tidak makin sensitif dan tetap nyaman saat mengunyah.</p>
+            </span>
+            <span class="service-action" aria-hidden="true">
+              <span class="service-action-label">Pilih</span>
+              <span class="service-action-circle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="service-card reveal reveal-delay-2" href="#booking" data-service="Bleaching gigi" aria-label="Pilih Bleaching gigi dan isi form permintaan jadwal">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M7.6 5.6c1.2 0 1.9.9 3 .9s1.8-.9 3-.9c1.8 0 2.9 1.7 2.8 4-.2 1.7-.8 3.6-1.4 5.3-.6 1.8-1.1 3.7-1.9 3.7-.7 0-.9-1.5-1.3-2.8-.3-.9-.6-1.5-1.2-1.5s-.9.6-1.2 1.5c-.4 1.3-.6 2.8-1.3 2.8-.8 0-1.3-1.9-1.9-3.7-.6-1.7-1.2-3.6-1.4-5.3C4.7 7.3 5.8 5.6 7.6 5.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M7.1 9c.4-.6.9-.9 1.6-1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                <path d="M19.4 3l.65 1.95L22 5.6l-1.95.65-.65 1.95-.65-1.95L16.8 5.6l1.95-.65Z" fill="currentColor"/>
+                <path d="M19.6 10.6l.42 1.08 1.08.42-1.08.42-.42 1.08-.42-1.08-1.08-.42 1.08-.42Z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="service-body">
+              <h3>Bleaching gigi</h3>
+              <p>Cerahkan warna gigi yang mulai kusam atau menguning dengan prosedur terkontrol di klinik.</p>
+            </span>
+            <span class="service-action" aria-hidden="true">
+              <span class="service-action-label">Pilih</span>
+              <span class="service-action-circle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="service-card reveal reveal-delay-3" href="#booking" data-service="Konsultasi / lainnya" aria-label="Pilih Konsultasi atau keluhan lain dan isi form permintaan jadwal">
+            <span class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <g transform="translate(1.4 0)">
+                  <path d="M7.6 5.6c1.2 0 1.9.9 3 .9s1.8-.9 3-.9c1.8 0 2.9 1.7 2.8 4-.2 1.7-.8 3.6-1.4 5.3-.6 1.8-1.1 3.7-1.9 3.7-.7 0-.9-1.5-1.3-2.8-.3-.9-.6-1.5-1.2-1.5s-.9.6-1.2 1.5c-.4 1.3-.6 2.8-1.3 2.8-.8 0-1.3-1.9-1.9-3.7-.6-1.7-1.2-3.6-1.4-5.3C4.7 7.3 5.8 5.6 7.6 5.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M10.6 8.3v3.8M8.7 10.2h3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </span>
+            <span class="service-body">
+              <h3>Keluhan lain / cek rutin</h3>
+              <p>Gigi ngilu, bengkak, atau pemeriksaan berkala—ceritakan keluhanmu saat menjadwalkan.</p>
+            </span>
+            <span class="service-action" aria-hidden="true">
+              <span class="service-action-label">Pilih</span>
+              <span class="service-action-circle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -459,10 +582,10 @@
               <label for="perawatan-pilihan">Kebutuhan perawatan</label>
               <select id="perawatan-pilihan" name="perawatan" required>
                 <option value="" selected disabled>Pilih kebutuhan</option>
-                <option>Scaling gigi</option>
-                <option>Tambal gigi</option>
-                <option>Bleaching gigi</option>
-                <option>Konsultasi / lainnya</option>
+                <option value="Scaling gigi">Scaling gigi</option>
+                <option value="Tambal gigi">Tambal gigi</option>
+                <option value="Bleaching gigi">Bleaching gigi</option>
+                <option value="Konsultasi / lainnya">Konsultasi / lainnya</option>
               </select>
             </div>
             <div class="field field-full">
@@ -470,7 +593,7 @@
               <input id="waktu" name="waktu" type="text" placeholder="Contoh: Selasa pagi" required>
             </div>
             <div class="field field-full">
-              <label for="catatan">Catatan tambahan <span style="font-weight:400;color:#849089">(opsional)</span></label>
+              <label for="catatan">Catatan tambahan <span style="font-weight:400;color:#5f6d66">(opsional)</span></label>
               <textarea id="catatan" name="catatan" placeholder="Tuliskan hal yang ingin ditanyakan"></textarea>
             </div>
           </div>
@@ -556,6 +679,7 @@
   <script>
     const whatsappNumber = "6281938298038";
     document.getElementById("year").textContent = new Date().getFullYear();
+
     const revealElements = document.querySelectorAll(".reveal");
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const prefersReducedMotion = motionPreference.matches;
@@ -572,6 +696,24 @@
       }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
       revealElements.forEach((element) => revealObserver.observe(element));
     }
+
+    // Kartu perawatan: otomatis mengisi dropdown di form #booking
+    const serviceSelect = document.getElementById("perawatan-pilihan");
+    let highlightTimer;
+    document.querySelectorAll(".service-card[data-service]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const chosenService = card.dataset.service;
+        if (serviceSelect && chosenService) {
+          serviceSelect.value = chosenService;
+          serviceSelect.classList.add("is-highlighted");
+          clearTimeout(highlightTimer);
+          highlightTimer = setTimeout(() => {
+            serviceSelect.classList.remove("is-highlighted");
+          }, 1600);
+        }
+      });
+    });
+
     const scrollVideo = document.querySelector(".scroll-video");
     const heroSection = document.querySelector(".hero");
     const heroStage = document.querySelector(".hero-stage");
@@ -655,6 +797,7 @@
         }
       });
     }
+
     document.getElementById("booking-form").addEventListener("submit", (event) => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
